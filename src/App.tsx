@@ -17,7 +17,7 @@ function Lamp({position,echo=false}:{position:[number,number,number];echo?:boole
 function WorldScene({reality,onSwitch}:{reality:Reality;onSwitch:()=>void}){const echo=reality==='echo';return <div className={`world-stage ${echo?'echo':'present'}`}>
  <Canvas shadows dpr={[1,1.7]} camera={{position:[10,5.3,13],fov:52}}>
   <color attach="background" args={[echo?'#071522':'#11131b']}/><fog attach="fog" args={[echo?'#0a2235':'#17151a',8,34]}/>
-  <ambientLight intensity={echo?.28:.42}/><hemisphereLight args={[echo?'#4e9cc4':'#d9b48a','#11141c',.65}/>
+  <ambientLight intensity={echo?.28:.42}/><hemisphereLight args={[echo?'#4e9cc4':'#d9b48a','#11141c',.65]}/>
   <directionalLight castShadow position={[-5,12,6]} intensity={echo?1.4:2.2} color={echo?'#55b7ec':'#f3c38c'} shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
   <pointLight position={[0,5,1]} intensity={echo?3:2} color={echo?'#1c8fcb':'#d68c48'} distance={18}/>
   <Stars radius={90} depth={55} count={echo?1900:1000} factor={3} fade speed={.25}/>
