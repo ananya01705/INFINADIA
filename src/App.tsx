@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'\nimport * as THREE from 'three'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Stars, Sparkles, Html } from '@react-three/drei'
 import { AudioLines, BookOpen, ChevronRight, Compass, Eye, FileText, Fingerprint, GitBranch, Lightbulb, Map, Moon, Network, Search, ShieldCheck, Sparkles as SparkleIcon, Sun, Users, X, RotateCcw, Save, LockKeyhole, MessageCircle, CheckCircle2, Menu, ArrowUpRight, ScanEye, NotebookPen, CircleHelp } from 'lucide-react'
@@ -81,7 +82,7 @@ function WorldScene({reality,onSwitch,leads,onInteract}:{reality:Reality;onSwitc
  return <div className={`world-stage ${echo?'echo':'present'}`}>
  <Canvas shadows dpr={[1,1.5]} camera={{position:[0,3,13],fov:68}} gl={{antialias:true}}>
   <color attach="background" args={[echo?'#071522':'#11131b']}/><fog attach="fog" args={[echo?'#0a2235':'#17151a',13,58]}/>
-  <ambientLight intensity={echo?.48:.62}/><hemisphereLight args={[echo?'#4e9cc4':'#d9b48a','#11141c',.85}/>
+  <ambientLight intensity={echo?.48:.62}/><hemisphereLight args={[echo?'#4e9cc4':'#d9b48a','#11141c',.85]}/>
   <directionalLight castShadow position={[-5,14,6]} intensity={echo?1.8:2.1} color={echo?'#55b7ec':'#f3c38c'} shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
   <Stars radius={90} depth={55} count={echo?1600:900} factor={3} fade speed={.25}/>
   <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.12,0]} receiveShadow><planeGeometry args={[100,100]}/><meshStandardMaterial color={echo?'#0b2637':'#242129'} roughness={.32} metalness={.28}/></mesh>
