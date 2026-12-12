@@ -14,6 +14,13 @@ A two-realities detective mystery adventure for Game for Good 2026.
 - Browser autosave and restart/new-case flow.
 - Case graph validation before play and an optional validation action in the interface.
 
+## Exploration controls
+- Click inside the 3D world to capture the mouse.
+- WASD / arrow keys: move; mouse: rotate the third-person camera.
+- Shift: sprint; R: switch realities; Escape: release the mouse.
+
+The current player character and city are procedural prototype geometry. Production-quality assets, animation, collision and audio remain planned.
+
 ## Run the game
 Requires Node.js 20+ recommended.
 

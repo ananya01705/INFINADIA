@@ -11,3 +11,5 @@
 .scene-controls{bottom:74px}
 .reality-switch{bottom:105px}
 @media(max-width:700px){.immersive-help{left:50%;bottom:12px;font-size:7px;gap:6px}.world-title{left:90px}.left-rail{left:10px}.scene-location{left:90px}.scene-controls{left:90px;bottom:53px}.reality-switch{right:12px;bottom:95px}.discovery-tray{left:80px;right:12px}.scene-narrative{left:90px;max-width:65vw}.game-topbar{padding:0 12px}.top-case{display:none}}
+
+body.in-game .game-topbar,body.in-game .left-rail,body.in-game .world-title,body.in-game .scene-location,body.in-game .scene-narrative,body.in-game .discovery-tray,body.in-game .bottom-hud,body.in-game .case-file-fab{opacity:0;pointer-events:none;transition:opacity .25s}body.in-game .immersive-help{opacity:.35}body.in-game .immersive-help:hover{opacity:1}body.in-game .reality-switch{opacity:.28}body.in-game .reality-switch:hover{opacity:1}

@@ -90,6 +90,7 @@ export default function App(){
  const currentPerson=mystery.characters.find(c=>c.id===person)!
  const selectedPersonMemory=state.memories[person]||[]
  useEffect(()=>{localStorage.setItem(STORAGE,JSON.stringify(state))},[state])
+ useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.code==='KeyR'&&!e.repeat){e.preventDefault();setState(s=>({...s,reality:s.reality==='present'?'echo':'present'}))}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[])
  const discover=(id:string)=>{const r=inspectEvidence(state,id);if(r.ok){setState(r.state);setActiveEvidence(id);setNotice(r.message);setDrawer(false)}else setNotice(r.message)}
  const switchReality=()=>{const next=state.reality==='present'?'echo':'present';setState(s=>({...s,reality:next}));setNotice(next==='echo'?'The Echo preserves what the present has erased.':'The present gives context to the Echo.')}
  const choose=(choiceId:string)=>{const choice=currentPerson.choices.find(c=>c.id===choiceId)!;setState(s=>talk(s,person,dialogueTopic,choiceId));setNotice(choice.consequence);setDialogueTopic('intro')}
