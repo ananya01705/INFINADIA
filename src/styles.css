@@ -13,3 +13,7 @@
 @media(max-width:700px){.immersive-help{left:50%;bottom:12px;font-size:7px;gap:6px}.world-title{left:90px}.left-rail{left:10px}.scene-location{left:90px}.scene-controls{left:90px;bottom:53px}.reality-switch{right:12px;bottom:95px}.discovery-tray{left:80px;right:12px}.scene-narrative{left:90px;max-width:65vw}.game-topbar{padding:0 12px}.top-case{display:none}}
 
 body.in-game .game-topbar,body.in-game .left-rail,body.in-game .world-title,body.in-game .scene-location,body.in-game .scene-narrative,body.in-game .discovery-tray,body.in-game .bottom-hud,body.in-game .case-file-fab{opacity:0;pointer-events:none;transition:opacity .25s}body.in-game .immersive-help{opacity:.35}body.in-game .immersive-help:hover{opacity:1}body.in-game .reality-switch{opacity:.28}body.in-game .reality-switch:hover{opacity:1}
+.world-interact-prompt{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d9b47788;background:#08111cdd;color:#f0d4a5;font:9px 'DM Mono';letter-spacing:.12em;white-space:nowrap;box-shadow:0 8px 25px #0009}
+.world-interact-prompt kbd{display:grid;place-items:center;width:22px;height:22px;border:1px solid #d9b477;color:#f7d9a5;border-radius:3px;font:11px 'DM Mono'}
+.world-stage canvas{touch-action:none}
+body.in-game .scene-controls{opacity:0;pointer-events:none}
