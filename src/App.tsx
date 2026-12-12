@@ -24,8 +24,10 @@ function PlayerRig({echo}:{echo:boolean}){
   const up=(e:KeyboardEvent)=>{keys.current[e.code]=false}
   const mouse=(e:MouseEvent)=>{if(document.pointerLockElement===gl.domElement){yaw.current-=e.movementX*.0022;pitch.current=Math.max(-.42,Math.min(.28,pitch.current-e.movementY*.0016))}}
   const click=()=>{if(document.pointerLockElement!==gl.domElement)gl.domElement.requestPointerLock?.()}
+  const lockChange=()=>document.body.classList.toggle('in-game',document.pointerLockElement===gl.domElement)
+  document.addEventListener('pointerlockchange',lockChange)
   window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('mousemove',mouse);gl.domElement.addEventListener('click',click)
-  return ()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('mousemove',mouse);gl.domElement.removeEventListener('click',click);if(document.pointerLockElement===gl.domElement)document.exitPointerLock?.()}
+  return ()=>{window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('mousemove',mouse);gl.domElement.removeEventListener('click',click);document.removeEventListener('pointerlockchange',lockChange);document.body.classList.remove('in-game');if(document.pointerLockElement===gl.domElement)document.exitPointerLock?.()}
  },[gl])
  useFrame((_,delta)=>{
   if(!root.current)return
