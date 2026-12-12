@@ -1,0 +1,6 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+# Install one inference backend on the Intel Windows development machine:
+# pip install openvino
+# or: pip install onnxruntime

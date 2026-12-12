@@ -1,45 +1,75 @@
 # INFINADIA — The Ninth Bell
 
-An original two-realities detective mystery adventure for Game for Good 2026.
+A two-realities detective mystery adventure for Game for Good 2026.
 
-## Current vertical slice
-- A playable 3D Bell Quarter scene built with Three.js through React Three Fiber.
-- Switch between Present and Echo realities.
-- Discover evidence that is tied to a specific reality and unlocked by earlier discoveries.
-- Review a case file and compare working theories against discovered evidence.
-- Character dossier and narrative case briefing.
+## Playable features
+- 3D Bell Quarter scene with orbit controls and Present/Echo reality switching.
+- Nine interconnected evidence records across two realities.
+- Evidence dependency graph: clues unlock only when prerequisite evidence is found.
+- Four competing hypotheses with evidence coverage and contradiction checks.
+- Three interviewable characters with authored secrets, trust changes, dialogue topics and persistent memory.
+- Meaningful dialogue choices affect the final report.
+- Two endings based on investigation choices and character trust.
+- Procedural case seed changes ambient details and clue field notes without changing canonical truth.
+- Browser autosave and restart/new-case flow.
+- Case graph validation before play and an optional validation action in the interface.
 
-## Run locally
-```bash
+## Run the game
+Requires Node.js 20+ recommended.
+
+```powershell
 npm install
 npm run dev
 ```
+Open the localhost URL Vite prints (normally http://localhost:5173).
 
 Production build:
-```bash
+```powershell
 npm run build
 npm run preview
 ```
 
-## Design principles
-1. The mystery has a fixed, authored ground truth.
-2. AI may propose variations, suspects, testimony and clue presentation, but generated content must be validated against a case fact graph.
-3. A player must be able to solve the mystery from discoverable evidence; no hidden random answer and no arbitrary difficulty spikes.
-4. Theory support is evidence coverage, not a fabricated probability of truth.
-5. Meaningful choices affect character trust, clue access and ending state.
+## Optional local AI service
+The game has a deterministic story-logic fallback and does not require internet access or an API key to play.
 
-## Intel / on-device AI plan
-The competition requires development, testing and final demonstration on Intel-powered Windows PCs. The AI layer will be designed for local inference, with ONNX Runtime and OpenVINO evaluation on the target Intel machine. The present prototype uses a deterministic local case graph; it does not claim to have an LLM or ONNX model integrated yet.
+```powershell
+cd ai_service
+py -m venv .venv
+.venv\\Scripts\\Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8010
+```
+Health check: http://127.0.0.1:8010/health
 
-## Next milestones
-- Replace the prototype scene with authored modular 3D environments and interactable hotspots.
-- Add a validated mystery-variation generator and clue dependency graph.
-- Add persistent NPC memory and branching dialogue.
-- Add player choices, consequences, save/load and multiple endings.
-- Integrate and benchmark a local Intel-compatible model; document latency, memory use and CPU utilization.
-- Accessibility options, audio, automated tests and deployment.
+### Intel inference
+The gateway checks for `models/mystery-assistant.onnx`. On an Intel Windows PC, install OpenVINO for CPU inference:
 
-## Rulebook alignment
-- Track 3: original AI-powered game with a societal-impact angle through evidence literacy, critical thinking and misinformation evaluation.
-- Intel processor requirement: local inference and development/demo on Intel-powered Windows PCs.
-- Required submission: deployed game link, GitHub repository and demo video.
+```powershell
+pip install openvino
+$env:INFINADIA_AI_BACKEND="openvino"
+$env:INFINADIA_MODEL_PATH="models/mystery-assistant.onnx"
+uvicorn main:app --reload --port 8010
+```
+
+Alternatively use ONNX Runtime:
+```powershell
+pip install onnxruntime
+$env:INFINADIA_AI_BACKEND="onnx"
+uvicorn main:app --reload --port 8010
+```
+
+**Important implementation boundary:** this commit includes the local inference gateway, backend selection and health reporting, but does not bundle a trained language model. A compatible ONNX text-generation model, tokenizer and model-specific input/output adapter are still required before claiming generative LLM dialogue. The game truth, clue dependencies and verdicts remain deterministic and validated; a language model must never be allowed to silently rewrite canonical facts.
+
+## Story premise
+At 02:17, a tower with eight bells rings nine times. Archivist Elian Voss vanishes. Records insist he never existed. The player investigates a seventeen-year-old evacuation cover-up across the present city and its Echo memory. The central revelation connects the ninth bell, the erased low quarter, three compromised witnesses and the player's missing mother.
+
+## Fairness rules
+1. The canonical truth is fixed for a case seed.
+2. Variations change atmosphere and presentation, not the answer.
+3. Every major conclusion is supported by evidence that can be discovered.
+4. Hypotheses can be contradicted by evidence; coverage is never presented as a probability.
+5. NPCs remember choices, but never fabricate evidence.
+6. AI-generated text must be checked against the case fact graph before being shown.
+
+## Competition positioning
+Track 3 societal impact: evidence literacy, critical thinking and misinformation evaluation are built into the deduction loop. The Intel requirement calls for development, testing and final demonstration on an Intel-powered Windows PC. OpenVINO is the preferred local inference runtime; ONNX Runtime is the fallback.
