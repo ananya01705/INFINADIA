@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'\nimport * as THREE from 'three'
-import { Canvas } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Stars, Sparkles } from '@react-three/drei'
 import { AudioLines, BookOpen, ChevronRight, Compass, Eye, FileText, Fingerprint, GitBranch, Lightbulb, Map, Moon, Network, Search, ShieldCheck, Sparkles as SparkleIcon, Sun, Users, X, RotateCcw, Save, LockKeyhole, MessageCircle, CheckCircle2, Menu, ArrowUpRight, ScanEye, NotebookPen, CircleHelp } from 'lucide-react'
 import { availableEvidence, createState, deriveEnding, evaluateHypothesis, generateCaseVariant, inspectEvidence, mystery, talk, validateMystery, variantLine, type CaseState, type Reality } from './mysteryEngine'
