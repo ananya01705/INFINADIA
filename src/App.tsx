@@ -44,7 +44,7 @@ function PlayerRig({echo,markerPosition,onInteract}:{echo:boolean;markerPosition
    if(!blocked(nx,root.current.position.z))root.current.position.x=Math.max(-13,Math.min(13,nx))
    if(!blocked(root.current.position.x,nz))root.current.position.z=Math.max(-22,Math.min(13,nz))
   }
-  root.current.rotation.y=Math.PI+yaw.current
+  root.current.rotation.y=yaw.current
   const target=cameraTarget.current.set(root.current.position.x,1.55,root.current.position.z),distance=5.3
   const desired=cameraDesired.current.set(root.current.position.x+Math.sin(yaw.current)*distance,root.current.position.y+2.45+Math.sin(pitch.current)*1.8,root.current.position.z+Math.cos(yaw.current)*distance)
   const direction=desired.clone().sub(target),length=direction.length();direction.normalize();raycaster.current.set(target,direction);raycaster.current.far=length
