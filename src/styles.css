@@ -17,3 +17,5 @@ body.in-game .game-topbar,body.in-game .left-rail,body.in-game .world-title,body
 .world-interact-prompt kbd{display:grid;place-items:center;width:22px;height:22px;border:1px solid #d9b477;color:#f7d9a5;border-radius:3px;font:11px 'DM Mono'}
 .world-stage canvas{touch-action:none}
 body.in-game .scene-controls{opacity:0;pointer-events:none}
+
+.cloud-save-status{font:8px 'DM Mono';letter-spacing:.08em;color:#9ba5ae}
