@@ -1,0 +1,5 @@
+let context: AudioContext | null = null
+let master: GainNode | null = null
+let started = false
+function startGraph(){if(!context)context=new AudioContext();if(started)return;master=context.createGain();master.gain.value=0;master.connect(context.destination);const low=context.createOscillator();low.type='sine';low.frequency.value=48;const lowGain=context.createGain();lowGain.gain.value=.16;low.connect(lowGain).connect(master);const high=context.createOscillator();high.type='triangle';high.frequency.value=73.4;const highGain=context.createGain();highGain.gain.value=.045;const filter=context.createBiquadFilter();filter.type='lowpass';filter.frequency.value=180;high.connect(highGain).connect(filter).connect(master);low.start();high.start();started=true}
+export function setAmbience(enabled:boolean){if(typeof window==='undefined'||(!context&&!enabled))return;try{startGraph();if(context?.state==='suspended')void context.resume();master?.gain.setTargetAtTime(enabled?.12:0,context!.currentTime,.8)}catch(error){console.warn('Ambient audio could not start.',error)}}

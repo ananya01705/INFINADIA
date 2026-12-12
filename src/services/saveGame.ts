@@ -13,6 +13,22 @@ async function getPlayerId() {
   })()
   return identityPromise
 }
+export async function loadGameState(): Promise<CaseState | null> {
+  if (!isCloudSaveConfigured()) return null
+  try {
+    const supabase = getSupabase()
+    const userId = await getPlayerId()
+    if (!supabase || !userId) return null
+    const { data, error } = await supabase.from('game_saves').select('game_state').eq('user_id', userId).maybeSingle()
+    if (error) throw error
+    const candidate = data?.game_state as CaseState | undefined
+    if (!candidate || !Array.isArray(candidate.found) || !Array.isArray(candidate.flags) || !candidate.trust) return null
+    return candidate
+  } catch (error) {
+    console.warn('INFINADIA cloud restore unavailable; local save remains active.', error)
+    return null
+  }
+}
 export async function saveGameState(state: CaseState): Promise<string> {
   if (!isCloudSaveConfigured()) return 'LOCAL SAVE · CLOUD NOT CONFIGURED'
   try {

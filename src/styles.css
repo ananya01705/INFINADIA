@@ -102,3 +102,20 @@ button{ -webkit-tap-highlight-color:transparent}
  .case-file-fab{right:8px;top:56px}
  .drawer-head{padding:18px}
 }
+
+/* Play-first gameplay HUD */
+.objective-hud{position:absolute;z-index:4;left:76px;bottom:22px;width:min(390px,calc(100vw - 110px));display:flex;flex-direction:column;gap:5px;padding:12px 15px;border:1px solid #d3a76a55;border-left:2px solid #d3a76a;background:linear-gradient(100deg,#080e17df,#080e17a8);backdrop-filter:blur(12px);box-shadow:0 12px 36px #0007;pointer-events:none}
+.objective-kicker{display:flex;align-items:center;gap:7px;color:#d7b27d;font:8px 'DM Mono';letter-spacing:.16em}
+.objective-hud>b{color:#f0e3d1;font:500 16px 'Playfair Display'}
+.objective-hud>small{color:#b5c1cd;font:8px 'DM Mono';letter-spacing:.1em}
+.objective-hud>i{color:#8995a3;font:italic 10px Manrope}
+.pause-overlay{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:20px;background:#02050bdc;backdrop-filter:blur(14px)}
+.pause-card{width:min(440px,100%);padding:34px;background:linear-gradient(145deg,#1a2634,#080d15);border:1px solid #d0a66b77;box-shadow:0 30px 120px #000d;text-align:center}
+.pause-card h2{margin:14px 0 8px;color:#f0e2d0;font:500 30px 'Playfair Display'}
+.pause-card p{color:#aeb9c5;font-size:12px}
+.pause-card .gold-action{display:flex;align-items:center;gap:9px;justify-content:center}
+.pause-secondary{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:10px;padding:12px;border:1px solid #ffffff24;background:#ffffff08;color:#e2d1b9;font:9px 'DM Mono';letter-spacing:.12em}
+.pause-card>small{display:block;margin-top:20px;color:#758291;font:8px 'DM Mono';letter-spacing:.1em}
+body.game-paused .world-stage canvas{filter:brightness(.5);pointer-events:none}
+@media(max-width:850px){.objective-hud{left:61px;bottom:10px;width:calc(100vw - 74px)}}
+@media(max-width:560px){.objective-hud{left:57px;right:7px;bottom:8px;width:auto;padding:9px 10px}.objective-hud>b{font-size:13px}}
