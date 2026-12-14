@@ -1,0 +1,29 @@
+name: INFINADIA build check
+
+on:
+  push:
+    branches:
+      - feat/four-mystery-expansion
+  pull_request:
+    branches:
+      - feat/four-mystery-expansion
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: TypeScript and production build
+        run: npm run build
