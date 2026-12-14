@@ -41,6 +41,66 @@ function Coast(){
   {[-12,-7,-2,4,10].map((x,i)=><mesh key={x} position={[x,1,-17-(i%2)*4]} rotation={[0,0,.15]}><boxGeometry args={[2,1.4,2]}/><meshStandardMaterial color="#53666a"/></mesh>)}
  </group>
 }
+
+function Weather({kind}:{kind:string}){
+ const geometry=useMemo(()=>{
+  const g=new THREE.BufferGeometry(),positions=new Float32Array(520*3)
+  for(let i=0;i<520;i++){
+   const seed=i*12.9898
+   positions[i*3]=Math.sin(seed)*18
+   positions[i*3+1]=((Math.sin(seed*2.1)+1)*.5)*13
+   positions[i*3+2]=-24+((Math.sin(seed*3.7)+1)*.5)*38
+  }
+  g.setAttribute('position',new THREE.BufferAttribute(positions,3));return g
+ },[])
+ useFrame((_,dt)=>{
+  const p=geometry.attributes.position as THREE.BufferAttribute
+  for(let i=0;i<p.count;i++){
+   const y=p.getY(i)-(kind==='silent-tide'?dt*2.2:dt*8.5)
+   p.setY(i,y<-.5?12:y)
+  }
+  p.needsUpdate=true
+ })
+ useEffect(()=>()=>geometry.dispose(),[geometry])
+ return <points geometry={geometry}><pointsMaterial color={kind==='silent-tide'?'#b7e4e7':'#b8d5e8'} size={kind==='silent-tide'?.055:.035} transparent opacity={kind==='silent-tide'?.24:.42} depthWrite={false}/></points>
+}
+function SceneDetails({kind}:{kind:string}){
+ if(kind==='hollow-estate')return <group>
+  {[-7,-3,3,7].map((x,i)=><group key={x} position={[x,0,-5-(i%2)*3]}>
+   <mesh position={[0,2.2,0]} castShadow><cylinderGeometry args={[.18,.28,4.4,10]}/><meshStandardMaterial color="#6b5143" roughness={.82}/></mesh>
+   <mesh position={[0,4.5,0]}><cylinderGeometry args={[.55,.35,.28,10]}/><meshStandardMaterial color="#92745a"/></mesh>
+   <pointLight position={[0,3.8,.2]} color="#d79b5d" intensity={.55} distance={5}/>
+  </group>)}
+  {[-10,10].map(x=><group key={x} position={[x,0,2]}>
+   <mesh position={[0,2.4,0]} castShadow><cylinderGeometry args={[.22,.45,4.8,7]}/><meshStandardMaterial color="#20252a"/></mesh>
+   {[1.4,2.2,3,3.8].map((y,i)=><mesh key={i} position={[Math.sin(i*2)*.7,y,0]} rotation={[0,0,(i%2?-.55:.55)]}><coneGeometry args={[.9,1.7,7]}/><meshStandardMaterial color="#1d2928" roughness={1}/></mesh>)}
+  </group>)}
+ </group>
+ if(kind==='last-platform')return <group>
+  {[-1,1].map(side=><group key={side} position={[side*3.7,0,-8]}>
+   {[-13,-7,-1,5,11].map((z,i)=><group key={z} position={[0,0,z]}>
+    <mesh position={[0,2.8,0]}><boxGeometry args={[.22,5.6,.3]}/><meshStandardMaterial color="#42545b" metalness={.55} roughness={.42}/></mesh>
+    <mesh position={[-side*1.8,5.35,0]}><boxGeometry args={[3.7,.2,.3]}/><meshStandardMaterial color="#42545b" metalness={.55}/></mesh>
+    <mesh position={[-side*1.8,4.95,.2]}><boxGeometry args={[2.4,.055,.04]}/><meshStandardMaterial color="#64c5d4" emissive="#2b9fb5" emissiveIntensity={1.8}/></mesh>
+   </group>)}
+  </group>)}
+  {[-4,4].map(x=><group key={x} position={[x,.1,4]} rotation={[0,x>0?.08:-.08,0]}>
+   <mesh castShadow position={[0,.55,0]}><boxGeometry args={[1.8,1.1,.85]}/><meshStandardMaterial color="#34444a" metalness={.3}/></mesh>
+   <mesh position={[0,1.15,0]}><boxGeometry args={[1.65,.08,.8]}/><meshStandardMaterial color="#a9b8b7" metalness={.5}/></mesh>
+  </group>)}
+ </group>
+ return <group>
+  {[-1,1].map(side=><group key={side} position={[side*10,0,-5]}>
+   {[-12,-6,0,6,12].map((z,i)=><mesh key={z} position={[0,.65,z]} rotation={[0,0,side*.08]} castShadow><dodecahedronGeometry args={[1.15+(i%3)*.35,0]}/><meshStandardMaterial color="#52686b" roughness={.96}/></mesh>)}
+  </group>)}
+  <group position={[-5,.15,5]} rotation={[0,.35,0]}>
+   <mesh castShadow><capsuleGeometry args={[.48,2.8,4,8]}/><meshStandardMaterial color="#6b5140" roughness={.72}/></mesh>
+   <mesh position={[0,.42,0]}><boxGeometry args={[.12,.85,.95]}/><meshStandardMaterial color="#d3c6a7"/></mesh>
+  </group>
+  {[-9,9].map(x=><mesh key={x} position={[x,.15,-11]} rotation={[0,0,.15]}><dodecahedronGeometry args={[2,0]}/><meshStandardMaterial color="#314c53" roughness={1}/></mesh>)}
+ </group>
+}
+
 function Avatar({target,onInteract}:{target:THREE.Vector3;onInteract:()=>void}){
  const root=useRef<THREE.Group>(null),yaw=useRef(0),pitch=useRef(-.08),keys=useRef<Record<string,boolean>>({}),near=useRef(false),callback=useRef(onInteract),[prompt,setPrompt]=useState(false)
  const {camera,gl}=useThree()
@@ -74,12 +134,13 @@ export default function CaseWorld({pack,leadIndex,leadTitle,onInteract}:Props){
  const colors=palette[pack.id as keyof typeof palette]||palette['hollow-estate']
  const target=useMemo(()=>new THREE.Vector3([-5,-2,2,5,0][Math.max(0,Math.min(4,leadIndex))],0,[-13,-8,-4,1,-17][Math.max(0,Math.min(4,leadIndex))]),[leadIndex])
  return <div className={'case-world case-world-'+pack.id}>
-  <Canvas shadows dpr={[1,1.5]} camera={{position:[0,4,15],fov:66}}>
+  <Canvas shadows dpr={[1,1.5]} camera={{position:[0,4,15],fov:66}} gl={{antialias:true,toneMapping:THREE.ACESFilmicToneMapping}}>
    <color attach="background" args={[colors.sky]}/><fog attach="fog" args={[colors.fog,14,54]}/>
    <ambientLight intensity={.7}/><hemisphereLight args={['#b4c4cf','#11151c',.8]}/><directionalLight castShadow position={[-6,13,7]} intensity={1.7} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
    <Stars radius={80} depth={45} count={pack.id==='last-platform'?500:1000} factor={2} fade speed={.15}/>
    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.2,0]} receiveShadow><planeGeometry args={[90,90]}/><meshStandardMaterial color={colors.ground} roughness={.86}/></mesh>
    {pack.id==='hollow-estate'?<Estate/>:pack.id==='last-platform'?<Platform/>:<Coast/>}
+   <SceneDetails kind={pack.id}/><Weather kind={pack.id}/>
    <group position={target.toArray()}>
     <mesh position={[0,.12,0]} rotation={[-Math.PI/2,0,0]}><torusGeometry args={[.8,.045,8,40]}/><meshStandardMaterial color={colors.accent} emissive={colors.accent} emissiveIntensity={1.8}/></mesh>
     <mesh position={[0,1,0]}><octahedronGeometry args={[.28,1]}/><meshStandardMaterial color={colors.glow} emissive={colors.glow} emissiveIntensity={2.5}/></mesh>
