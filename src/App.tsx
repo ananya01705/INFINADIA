@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import MysteryHub from './MysteryHub'
 import * as THREE from 'three'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Stars, Sparkles, Html } from '@react-three/drei'
@@ -106,7 +107,7 @@ function WorldScene({reality,onSwitch,leads,onInteract}:{reality:Reality;onSwitc
  <div className="scene-controls"><span><Compass size={13}/> CLICK WORLD TO CAPTURE MOUSE</span><span><ScanEye size={13}/> THIRD-PERSON EXPLORATION</span></div>
  </div>
 }
-export default function App(){
+function NinthBellGame(){
  const [state,setState]=useState<CaseState>(()=>{try{const s=localStorage.getItem(STORAGE);return s?JSON.parse(s) as CaseState:createState(20261212)}catch{return createState(20261212)}})
  const [tab,setTab]=useState<'evidence'|'deduction'|'people'|'journal'>('evidence')
  const [selected,setSelected]=useState('council')
@@ -167,4 +168,10 @@ export default function App(){
   {showEnding&&<div className="modal-shade"><section className="story-modal"><span className="eyebrow">CASE 001 · FINAL REPORT</span><div className="modal-sigil"><Fingerprint size={27}/></div><h2>{state.ending==='witnesses'?'THE WITNESSES REMEMBER':'THE TRUTH SURVIVES'}</h2><p>{state.ending==='witnesses'?'You earned enough trust to bring the witnesses together. Their testimony restores the names erased from the memorial. The city cannot dismiss the truth as one person’s accusation.':'You exposed the hidden record. Some witnesses remain afraid, but the evidence is public now. The city must answer for what it erased.'}</p><button className="gold-action" onClick={restart}>BEGIN ANOTHER INVESTIGATION <RotateCcw size={15}/></button></section></div>}
   {briefing&&<div className="intro-overlay"><div className="intro-backdrop"/><section className="intro-card"><button className="intro-close" onClick={()=>setBriefing(false)}><X size={18}/></button><span className="eyebrow">CONFIDENTIAL CASE BRIEF / 001</span><div className="intro-sigil"><Fingerprint size={29}/></div><span className="intro-kicker">SOME HISTORIES ARE NOT WRITTEN. THEY ARE BURIED.</span><h1>THE NINTH<br/><i>BELL</i></h1><p>{mystery.opening}</p><div className="intro-meta"><span><b>LOCATION</b>OLD QUARTER</span><span><b>TIME</b>02:17 AM</span><span><b>STATUS</b>UNSOLVED</span></div><button className="gold-action" onClick={()=>{setBriefing(false);document.querySelector<HTMLCanvasElement>('.world-stage canvas')?.requestPointerLock?.()}}>ENTER THE INVESTIGATION <ChevronRight size={16}/></button><small className="intro-foot">A STORY OF TWO REALITIES · ONE HIDDEN TRUTH</small></section></div>}
  </main>
+}
+
+
+export default function App(){
+ const [launchNinthBell,setLaunchNinthBell]=useState(false)
+ return launchNinthBell ? <NinthBellGame/> : <MysteryHub onLaunchNinthBell={()=>setLaunchNinthBell(true)}/>
 }
