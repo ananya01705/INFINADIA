@@ -136,7 +136,7 @@ export default function CaseWorld({pack,leadIndex,leadTitle,onInteract}:Props){
  return <div className={'case-world case-world-'+pack.id}>
   <Canvas shadows dpr={[1,1.5]} camera={{position:[0,4,15],fov:66}} gl={{antialias:true,toneMapping:THREE.ACESFilmicToneMapping}}>
    <color attach="background" args={[colors.sky]}/><fog attach="fog" args={[colors.fog,14,54]}/>
-   <ambientLight intensity={.7}/><hemisphereLight args={['#b4c4cf','#11151c',.8]}/><directionalLight castShadow position={[-6,13,7]} intensity={1.7} shadow-mapSize-width={1024} shadow-mapSize-height={1024}/>
+   <ambientLight intensity={.42}/><hemisphereLight args={['#b4c4cf','#11151c',.95]}/><directionalLight castShadow position={[-6,13,7]} intensity={2.1} shadow-mapSize-width={2048} shadow-mapSize-height={2048}/>
    <Stars radius={80} depth={45} count={pack.id==='last-platform'?500:1000} factor={2} fade speed={.15}/>
    <mesh rotation={[-Math.PI/2,0,0]} position={[0,-.2,0]} receiveShadow><planeGeometry args={[90,90]}/><meshStandardMaterial color={colors.ground} roughness={.86}/></mesh>
    {pack.id==='hollow-estate'?<Estate/>:pack.id==='last-platform'?<Platform/>:<Coast/>}
