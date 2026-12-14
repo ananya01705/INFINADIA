@@ -6,3 +6,11 @@
 .case-progress>span{display:block;margin-bottom:7px}
 .case-progress>i{display:block;height:3px;background:#ffffff18;overflow:hidden}
 .case-progress>i>b{display:block;height:100%;background:#c9a16d;transition:width .25s}
+
+.case-world{position:relative;z-index:1;height:min(56vh,510px);min-height:340px;margin:24px 8vw 0;border:1px solid #ffffff20;background:#0b1219;overflow:hidden}
+.case-world canvas{display:block;width:100%;height:100%;cursor:crosshair}
+.case-world-overlay{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:18px;background:linear-gradient(180deg,#05090b99,transparent 25%,transparent 65%,#05090bbb)}
+.case-world-overlay span,.case-world-overlay small{font:8px 'DM Mono';letter-spacing:.15em;color:#d5b783}
+.case-world-overlay b{align-self:flex-start;margin-top:auto;margin-bottom:8px;max-width:70%;font:20px Cinzel;color:#f1e8dc;text-shadow:0 2px 12px #000}
+.case-world-overlay small{color:#d0d5d8}
+@media(max-width:650px){.case-world{height:380px;min-height:300px;margin:14px 20px 0}.case-world-overlay{padding:12px}.case-world-overlay b{font-size:16px}.case-world-overlay small{font-size:7px}}
